@@ -1000,76 +1000,8 @@
 
     <!-- JavaScript Pulito e Completo + MoodUp Studio Editor -->
     
-    <!-- BARRA SUPERIORE FISSA: MOODUP STUDIO EDITOR -->
-    <div id="moodup-studio-editor" class="sticky top-0 z-50 bg-charcoal text-white border-b border-white/15 shadow-lg">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5">
-                <span id="cms-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="cms-bar-title" class="text-xs sm:text-sm font-bold tracking-wide">MoodUp Studio Editor · Modalità Modifica Attiva</span>
-            </div>
 
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-                <!-- Palette Accento (include colori del logo e del sito) -->
-                <div class="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-full" title="Palette Accento (Logo & Sito)">
-                    <span class="text-[11px] text-sand/90 mr-1 hidden sm:inline">Accento:</span>
-                    <button type="button" onclick="setAccentPalette('terracotta'); saveCmsState(false);" title="Terracotta (#F7B31C)" class="w-4 h-4 rounded-full bg-[#F7B31C] border border-white/60"></button>
-                    <button type="button" onclick="setAccentPalette('moodblue'); saveCmsState(false);" title="MoodBlue (#3B66F5)" class="w-4 h-4 rounded-full bg-[#3B66F5] border border-white/60"></button>
-                    <button type="button" onclick="setAccentPalette('moodgold'); saveCmsState(false);" title="MoodGold (#F7B31C)" class="w-4 h-4 rounded-full bg-[#F7B31C] border border-white/60"></button>
-                    <button type="button" onclick="setAccentPalette('sage'); saveCmsState(false);" title="Sage (#6E7F71)" class="w-4 h-4 rounded-full bg-[#6E7F71] border border-white/60"></button>
-                    <button type="button" onclick="setAccentPalette('logoblue'); saveCmsState(false);" title="Blu Logo (#597BFC)" class="w-4 h-4 rounded-full bg-[#597BFC] border border-white/60"></button>
-                    <button type="button" onclick="setAccentPalette('logogold'); saveCmsState(false);" title="Oro Logo (#F7B31C)" class="w-4 h-4 rounded-full bg-[#F7B31C] border border-white/60"></button>
-                </div>
-
-                <!-- Controlli Colori Testo del Sito -->
-                <div class="flex flex-wrap items-center gap-2 bg-white/10 px-2.5 py-1 rounded-2xl sm:rounded-full">
-                    <span class="text-[11px] font-semibold text-sand">Colori Testo:</span>
-                    <label class="flex items-center gap-1 text-[11px] text-sand/90 cursor-pointer" title="Colore testo principale">
-                        <span>Testo</span>
-                        <input id="cms-color-primary" type="color" value="#262626" onchange="updateTextColor('primary', this.value)" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0">
-                    </label>
-                    <label class="flex items-center gap-1 text-[11px] text-sand/90 cursor-pointer" title="Colore paragrafi e testi secondari">
-                        <span>Secondario</span>
-                        <input id="cms-color-muted" type="color" value="#525252" onchange="updateTextColor('muted', this.value)" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0">
-                    </label>
-                    <label class="flex items-center gap-1 text-[11px] text-sand/90 cursor-pointer" title="Colore titoli (H1-H4)">
-                        <span>Titoli</span>
-                        <input id="cms-color-heading" type="color" value="#262626" onchange="updateTextColor('heading', this.value)" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0">
-                    </label>
-                    <label class="flex items-center gap-1 text-[11px] text-sand/90 cursor-pointer" title="Colore testo in evidenza / accento">
-                        <span>Evidenza</span>
-                        <input id="cms-color-accent" type="color" value="#F7B31C" onchange="updateTextColor('accent', this.value)" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0">
-                    </label>
-                    <button type="button" onclick="applyLogoTextColors('blue')" title="Applica Blu del Logo (#597BFC) ai testi in evidenza" class="px-2 py-0.5 rounded-full bg-[#597BFC] text-white font-semibold text-[11px]">Blu Logo</button>
-                    <button type="button" onclick="applyLogoTextColors('gold')" title="Applica Oro del Logo (#F7B31C) ai testi in evidenza" class="px-2 py-0.5 rounded-full bg-[#F7B31C] text-charcoal font-semibold text-[11px]">Oro Logo</button>
-                    <button type="button" onclick="resetTextColors()" title="Ripristina colori testo predefiniti" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px]">Reset</button>
-                </div>
-
-                <button type="button" onclick="openCourseEditorModal('')" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors">
-                    + Nuovo Corso
-                </button>
-                <button type="button" onclick="openCodeEditorModal()" class="px-3 py-1.5 rounded-full bg-moodblue hover:bg-moodblue-dark text-white font-semibold transition-colors">
-                    &lt;/&gt; Modifica Codice / File
-                </button>
-                <button id="cms-toggle-edit-btn" type="button" onclick="toggleCmsEditing()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors">
-                    Modalità Anteprima
-                </button>
-                <button type="button" onclick="saveCmsState(true)" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors">
-                    Salva
-                </button>
-                <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 cursor-pointer text-[11px]">
-                    <input id="cms-export-include-bar" type="checkbox" checked class="rounded">
-                    <span>Includi editor</span>
-                </label>
-                <button type="button" onclick="exportCleanHtml()" class="px-3.5 py-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold transition-colors cms-accent-bg">
-                    Esporta HTML
-                </button>
-                <button type="button" onclick="resetAllCmsData()" class="px-2.5 py-1.5 rounded-full bg-rose-900/70 hover:bg-rose-800 text-rose-100 font-semibold transition-colors">
-                    Ripristina
-                </button>
-            </div>
-        </div>
-    </div>
-
+        
     <!-- TOAST NOTIFICHE CMS -->
     <div id="cms-toast" class="hidden fixed bottom-5 right-5 z-50 bg-charcoal text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-white/15"></div>
 
@@ -2217,6 +2149,9 @@
   });
 })();
 </script>
-
+<style>
+  * { outline: none !important; }
+  [style*="dashed"], [style*="dotted"] { border-style: solid !important; }
+</style>
 
 </body></html>
