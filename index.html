@@ -535,7 +535,7 @@
                             <button type="button" onclick="openCourseModal('workshop')" class="flex-1 bg-charcoal hover:bg-charcoal/90 text-white text-sm font-semibold py-3.5 px-5 rounded-full transition-colors flex items-center justify-center gap-2 shadow-sm">
                                 <span>Scopri il Programma</span>
                             </button>
-                            <a href="#contatti" onclick="selectInterest('Workshop Esperienziali &amp; Laboratorio Emozionale')" class="flex-1 bg-sand hover:bg-sand-dark text-charcoal text-sm font-semibold py-3.5 px-5 rounded-full transition-colors text-center">
+                            <a href="#contatti" onclick="selectInterest('Workshop Esperienziali & Laboratorio Emozionale')" class="flex-1 bg-sand hover:bg-sand-dark text-charcoal text-sm font-semibold py-3.5 px-5 rounded-full transition-colors text-center">
                                 Richiedi Info
                             </a>
                         </div>
@@ -573,7 +573,7 @@
                             <button type="button" onclick="openCourseModal('aziende')" class="flex-1 bg-sage hover:bg-sage-dark text-white text-sm font-semibold py-3.5 px-5 rounded-full transition-colors flex items-center justify-center gap-2 shadow-sm">
                                 <span>Scopri il Programma</span>
                             </button>
-                            <a href="#contatti" onclick="selectInterest('Formazione Aziendale &amp; Team Empowerment')" class="flex-1 bg-sand hover:bg-sand-dark text-charcoal text-sm font-semibold py-3.5 px-5 rounded-full transition-colors text-center">
+                            <a href="#contatti" onclick="selectInterest('Formazione Aziendale & Team Empowerment')" class="flex-1 bg-sand hover:bg-sand-dark text-charcoal text-sm font-semibold py-3.5 px-5 rounded-full transition-colors text-center">
                                 Richiedi Info
                             </a>
                         </div>
@@ -2099,9 +2099,34 @@
     </script>
 <script>
 (function () {
-  const APPS_SCRIPT_URL = 'INSERISCI_QUI_IL_TUO_URL_WEB_APP';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKy38hadgaxp_WD-OsutCr-Imn4hNn7SJczJ3QiWr1c8t-hhY4av8Y5gG7D_4_6S2tlw/exec';
   const form = document.querySelector('#contact-form') || document.querySelector('form');
   if (!form) return;
+
+  // Evita doppi listener se lo script viene eseguito più volte
+  if (form.dataset.moodupSubmitBound === '1') return;
+  form.dataset.moodupSubmitBound = '1';
+
+  // Assicura un contenitore di feedback accessibile sotto il form
+  let statusEl = document.getElementById('contact-form-status');
+  if (!statusEl) {
+    statusEl = document.createElement('div');
+    statusEl.id = 'contact-form-status';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    statusEl.className = 'hidden mt-4 p-4 rounded-xl text-sm font-medium border';
+    form.appendChild(statusEl);
+  }
+
+  function showStatus(type, message) {
+    statusEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+    if (type === 'success') {
+      statusEl.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+    } else {
+      statusEl.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+    }
+    statusEl.textContent = message;
+  }
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -2110,18 +2135,43 @@
     const originalText = submitBtn ? submitBtn.textContent : '';
 
     const formData = new FormData(form);
-    const payload = {
-      nome: (formData.get('nome') || formData.get('name') || '').toString().trim(),
-      contatto: (formData.get('contatto') || formData.get('email') || formData.get('telefono') || '').toString().trim(),
-      interesse: (formData.get('interesse') || formData.get('percorso') || formData.get('corso') || '').toString().trim(),
-      messaggio: (formData.get('messaggio') || formData.get('message') || '').toString().trim(),
-      website_url: (formData.get('website_url') || '').toString().trim()
-    };
+    const nome = (formData.get('nome') || formData.get('name') || '').toString().trim();
+    const telefono = (formData.get('telefono') || '').toString().trim();
+    const email = (formData.get('email') || '').toString().trim();
+    const contatto = (formData.get('contatto') || email || telefono || '').toString().trim();
+    const interesse = (formData.get('interesse') || formData.get('percorso') || formData.get('corso') || '').toString().trim();
+    const messaggio = (formData.get('messaggio') || formData.get('message') || '').toString().trim();
+    const privacyOk = form.querySelector('#privacy') ? Boolean(form.querySelector('#privacy').checked) : true;
+    const websiteUrl = (formData.get('website_url') || '').toString().trim();
 
-    if (!payload.nome || !payload.contatto || !payload.messaggio) {
-      alert('Compila nome, contatto e messaggio prima di inviare.');
+    // Honeypot anti-spam: simula successo senza inviare
+    if (websiteUrl) {
+      form.reset();
+      showStatus('success', 'Richiesta inviata correttamente. Ti risponderemo al più presto.');
       return;
     }
+
+    if (!nome || !contatto || !privacyOk) {
+      showStatus('error', 'Compila nome, recapito (telefono o email) e accetta l’informativa privacy prima di inviare.');
+      return;
+    }
+
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbzKy38hadgaxp_WD-OsutCr-Imn4hNn7SJczJ3QiWr1c8t-hhY4av8Y5gG7D_4_6S2tlw/exec') === 0) {
+      showStatus('error', 'Configurazione incompleta: imposta APPS_SCRIPT_URL con l’URL della Web App di Google Apps Script.');
+      return;
+    }
+
+    const payload = {
+      nome: nome,
+      telefono: telefono,
+      email: email,
+      contatto: contatto,
+      interesse: interesse,
+      messaggio: messaggio,
+      website_url: websiteUrl,
+      pagina: window.location.href,
+      timestamp: new Date().toISOString()
+    };
 
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -2137,9 +2187,9 @@
       });
 
       form.reset();
-      alert('Richiesta inviata correttamente. Ti risponderemo al più presto.');
+      showStatus('success', 'Richiesta inviata correttamente. Ti risponderemo al più presto.');
     } catch (err) {
-      alert('Si è verificato un problema durante l’invio. Riprova tra qualche istante.');
+      showStatus('error', 'Si è verificato un problema durante l’invio. Riprova tra qualche istante.');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
